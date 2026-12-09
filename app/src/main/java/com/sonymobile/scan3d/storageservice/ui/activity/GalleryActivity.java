@@ -64,6 +64,7 @@ public class GalleryActivity extends FragmentActivity implements IScanListener, 
     private Handler mHandler;
     private boolean mIsPicker;
     private IStub mMarshalledDownloader;
+    private boolean mDownloadFinished;
     private IdleMonitor mMonitor;
     private PickType mPickType = PickType.OBJ_ONLY;
     private SphinxProgressDialog mProgressDialog;
@@ -209,7 +210,7 @@ public class GalleryActivity extends FragmentActivity implements IScanListener, 
     }
 
     public void addIdleListener(final int i, final IdleMonitor.OnIdleListener onIdleListener, final int i2) {
-        if (this.mMarshalledDownloader != null) {
+        if (this.mMarshalledDownloader != null && !this.mDownloadFinished) {
             this.mAddIdleListener = new Runnable() { // from class: com.sonymobile.scan3d.storageservice.ui.activity.-$$Lambda$GalleryActivity$dMgU-L2PaZoWkYVEGkwyJojHVqw
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -336,14 +337,25 @@ public class GalleryActivity extends FragmentActivity implements IScanListener, 
 
     @Override // com.google.android.vending.expansion.downloader.IDownloaderClient
     public void onDownloadStateChanged(int i) {
+        // 1–4 是下載進行中（IDLE／FETCHING_URL／CONNECTING／DOWNLOADING）。原本只處理完成（5），
+        // 有 GApps 但 Play 給不出擴充檔時（未登入帳號、授權失敗、沒有網路）會收到
+        // FAILED_FETCHING_URL／FAILED_UNLICENSED／PAUSED_* 等狀態，進度對話框就永遠轉圈。
+        // 不是進行中就關閉對話框並進入圖庫；只有完成時才載入擴充檔。
+        if (i >= 1 && i <= 4) {
+            return;
+        }
         if (i == 5) {
             ZipResourceManager.reload(this);
-            this.mProgressDialog.dismiss();
-            Runnable runnable = this.mAddIdleListener;
-            if (runnable != null) {
-                runnable.run();
-                this.mAddIdleListener = null;
-            }
+        }
+        this.mDownloadFinished = true;
+        SphinxProgressDialog sphinxProgressDialog = this.mProgressDialog;
+        if (sphinxProgressDialog != null) {
+            sphinxProgressDialog.dismiss();
+        }
+        Runnable runnable = this.mAddIdleListener;
+        if (runnable != null) {
+            runnable.run();
+            this.mAddIdleListener = null;
         }
     }
 

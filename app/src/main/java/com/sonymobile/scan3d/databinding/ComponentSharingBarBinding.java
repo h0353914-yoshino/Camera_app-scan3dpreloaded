@@ -25,9 +25,6 @@ public abstract class ComponentSharingBarBinding extends ViewDataBinding {
     public final ComponentSharingBarItemBinding actionFaceMimic;
 
     @NonNull
-    public final ComponentSharingBarItemBinding actionImprove;
-
-    @NonNull
     public final ComponentSharingBarItemBinding actionShare;
 
     @Bindable
@@ -43,7 +40,7 @@ public abstract class ComponentSharingBarBinding extends ViewDataBinding {
 
     public abstract void setImproveDrawable(@Nullable Drawable drawable);
 
-    protected ComponentSharingBarBinding(DataBindingComponent dataBindingComponent, View view, int i, ComponentSharingBarItemBinding componentSharingBarItemBinding, ComponentSharingBarItemBinding componentSharingBarItemBinding2, ComponentSharingBarItemBinding componentSharingBarItemBinding3, ComponentSharingBarItemBinding componentSharingBarItemBinding4, ComponentSharingBarItemBinding componentSharingBarItemBinding5, LinearLayout linearLayout) {
+    protected ComponentSharingBarBinding(DataBindingComponent dataBindingComponent, View view, int i, ComponentSharingBarItemBinding componentSharingBarItemBinding, ComponentSharingBarItemBinding componentSharingBarItemBinding2, ComponentSharingBarItemBinding componentSharingBarItemBinding3, ComponentSharingBarItemBinding componentSharingBarItemBinding4, LinearLayout linearLayout) {
         super(dataBindingComponent, view, i);
         this.actionAnimate = componentSharingBarItemBinding;
         setContainedBinding(this.actionAnimate);
@@ -51,9 +48,7 @@ public abstract class ComponentSharingBarBinding extends ViewDataBinding {
         setContainedBinding(this.actionEdit);
         this.actionFaceMimic = componentSharingBarItemBinding3;
         setContainedBinding(this.actionFaceMimic);
-        this.actionImprove = componentSharingBarItemBinding4;
-        setContainedBinding(this.actionImprove);
-        this.actionShare = componentSharingBarItemBinding5;
+        this.actionShare = componentSharingBarItemBinding4;
         setContainedBinding(this.actionShare);
         this.sharingBarActionContainer = linearLayout;
     }

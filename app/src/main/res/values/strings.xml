@@ -302,6 +302,8 @@ Be sure to allow enough space to walk around your model."</string>
     <string name="face_mimic_camera_permissions_needed">To use the face mimic feature, you need to grant 3D Creator permission to use the camera.</string>
     <string name="face_mimic_first_time_info">Look into the front camera to make the model mimic your facial expressions</string>
     <string name="face_mimic_gallery_text">Make 3D models mimic your facial expressions</string>
+    <string name="face_mimic_expansion_missing">Couldn\'t load the model. The expansion file is missing; install Google Play services and sign in to download it.</string>
+    <string name="face_mimic_load_failed">Couldn\'t load the model. Open a face scan and start Face mimic from there.</string>
     <string name="face_mimic_lost_face">I can’t see your face</string>
     <string name="failed_creating_video">Could not create video</string>
     <string name="fcm_fallback_notification_channel_label">Miscellaneous</string>

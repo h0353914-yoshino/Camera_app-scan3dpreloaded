@@ -287,6 +287,8 @@
     <string name="face_mimic_camera_permissions_needed">要使用脸部模拟功能，您需要授予3D大师使用相机的权限。</string>
     <string name="face_mimic_first_time_info">注视前置相机以使模型模仿您的面部表情</string>
     <string name="face_mimic_gallery_text">使3D模型模仿您的面部表情</string>
+    <string name="face_mimic_expansion_missing">无法加载模型：缺少扩展文件。请安装 Google Play 服务并登录账号以下载。</string>
+    <string name="face_mimic_load_failed">无法加载模型。请从面部扫描的查看界面打开“模仿表情”。</string>
     <string name="face_mimic_lost_face">我看不到您的脸</string>
     <string name="failed_creating_video">无法创建视频</string>
     <string name="fcm_fallback_notification_channel_label">其他</string>

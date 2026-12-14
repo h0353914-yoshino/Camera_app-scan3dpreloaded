@@ -287,6 +287,8 @@
     <string name="face_mimic_camera_permissions_needed">若要使用臉部模仿功能，您需要授與3D建立工具權限才能使用此相機。</string>
     <string name="face_mimic_first_time_info">看向前置鏡頭以便讓模特兒模仿您的臉部表情</string>
     <string name="face_mimic_gallery_text">讓3D模特兒模仿您的臉部表情</string>
+    <string name="face_mimic_expansion_missing">無法載入模型：缺少擴充檔。請安裝 Google Play 服務並登入帳號以下載。</string>
+    <string name="face_mimic_load_failed">無法載入模型。請從臉部掃描的檢視畫面開啟「模仿表情」。</string>
     <string name="face_mimic_lost_face">我看不到您的臉部</string>
     <string name="failed_creating_video">無法建立影片</string>
     <string name="fcm_fallback_notification_channel_label">其他</string>

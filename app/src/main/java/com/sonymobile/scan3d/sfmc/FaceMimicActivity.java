@@ -2,6 +2,7 @@ package com.sonymobile.scan3d.sfmc;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
@@ -40,6 +41,7 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.Toolbar;
 
 import androidx.annotation.AnyThread;
@@ -413,6 +415,7 @@ public class FaceMimicActivity extends FragmentActivity {
                 }
                 mAfterRender = () -> callback.accept(true);
             } catch (IOException e) {
+                Log.e(TAG, "Failed to load model: " + modelUri, e);
                 runOnUiThread(() -> callback.accept(false));
             }
         });
@@ -448,6 +451,30 @@ public class FaceMimicActivity extends FragmentActivity {
             requestPermissions(missing, permissions.getRequestCode());
         }
         return hasMissing;
+    }
+
+    private static int modelLoadErrorText(boolean fromExpansion) {
+        return fromExpansion
+                ? R.string.face_mimic_expansion_missing
+                : R.string.face_mimic_load_failed;
+    }
+
+    @MainThread
+    private void showModelLoadError(boolean fromExpansion) {
+        Toast.makeText(this, modelLoadErrorText(fromExpansion), Toast.LENGTH_LONG).show();
+    }
+
+    // 沒有任何模型可顯示：讓使用者看完原因、按「確定」後才返回
+    @MainThread
+    private void showModelLoadErrorAndFinish(boolean fromExpansion) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setMessage(modelLoadErrorText(fromExpansion))
+                .setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(dialog -> finish())
+                .show();
     }
 
     @MainThread
@@ -730,6 +757,7 @@ public class FaceMimicActivity extends FragmentActivity {
                         mCurrentModel = uri;
                     } else {
                         mCurrentModel = null;
+                        showModelLoadError(false);
                     }
                     checkButton(mPrevSelection);
                 });
@@ -823,7 +851,7 @@ public class FaceMimicActivity extends FragmentActivity {
                             setState(UiState.IDLE);
                             updateFirstTimeInstructionVisibility();
                         } else {
-                            finish();
+                            showModelLoadErrorAndFinish(isStartedFromEntryPoint);
                         }
                     });
                 });
@@ -878,6 +906,8 @@ public class FaceMimicActivity extends FragmentActivity {
                         setupToolbar(checkedId);
                     } else {
                         mCurrentModel = null;
+                        // 內建的動漫與怪獸模型放在擴充檔裡
+                        showModelLoadError(true);
                         checkButton(mPrevSelection);
                     }
                 });

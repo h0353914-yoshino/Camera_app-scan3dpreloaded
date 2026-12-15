@@ -751,6 +751,46 @@ java_import {
     sdk_version: "current",
 }
 
+// 預編譯 jar（resource-bearing-classes.jar）內的 androidx.appcompat、material 等類別會引用
+// 各自套件的 R 類別，但 jar 沒附資源；用只有 manifest 套件名與 R.txt 的空 aar 讓 Soong
+// 產生這些 R 類別（對應的 styleable 宣告在 app/src/main/res/values/styleables_stub.xml），
+// 避免 NoClassDefFoundError: androidx.appcompat.R$attr 之類的閃退。
+android_library_import {
+    name: "app_scan3d_rstub_android_support_compat",
+    aars: ["libs/vendored/rstub.android.support.compat.aar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "app_scan3d_rstub_androidx_appcompat",
+    aars: ["libs/vendored/rstub.androidx.appcompat.aar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "app_scan3d_rstub_androidx_appcompat_resources",
+    aars: ["libs/vendored/rstub.androidx.appcompat.resources.aar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "app_scan3d_rstub_androidx_coordinatorlayout",
+    aars: ["libs/vendored/rstub.androidx.coordinatorlayout.aar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "app_scan3d_rstub_com_google_android_gms_base",
+    aars: ["libs/vendored/rstub.com.google.android.gms.base.aar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "app_scan3d_rstub_com_google_android_material",
+    aars: ["libs/vendored/rstub.com.google.android.material.aar"],
+    sdk_version: "current",
+}
+
 android_app {
     name: "app-scan3d-release",
     owner: "sony",
@@ -766,6 +806,12 @@ android_app {
 
     static_libs: [
         "app_scan3d_resource_bearing_classes",
+        "app_scan3d_rstub_android_support_compat",
+        "app_scan3d_rstub_androidx_appcompat",
+        "app_scan3d_rstub_androidx_appcompat_resources",
+        "app_scan3d_rstub_androidx_coordinatorlayout",
+        "app_scan3d_rstub_com_google_android_gms_base",
+        "app_scan3d_rstub_com_google_android_material",
         "app_scan3d_dep_android_arch_core_common",
         "app_scan3d_dep_android_arch_lifecycle_common",
         "app_scan3d_dep_android_arch_lifecycle_runtime",
